@@ -195,6 +195,7 @@ function cardTile(c,tokens,clicks){
     </button>`;
 }
 function render(){
+  if(typeof renderHrPrivate==="function")renderHrPrivate();
   if(activeRole==="Today"){renderTodayView();return;}
   if(activeRole==="Onboard"){renderOnboardView();return;}
   const q=document.getElementById("search").value.toLowerCase().trim();

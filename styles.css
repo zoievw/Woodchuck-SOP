@@ -690,3 +690,18 @@ mark{background:#EAF3DE;color:#27500A;border-radius:3px;padding:0 3px}
 .qf-trend-n{font-size:12px;font-weight:700;color:#E8E4DC}
 .qf-trend-m{font-size:11px;color:#9A9690}
 .qf-trend-r{font-size:10.5px;color:#8a867f}
+
+/* ── Private HR documents ── */
+.hr-private{background:#fff;border:2px solid #D8CCEB;border-radius:16px;padding:18px 20px;margin-top:22px}
+.hr-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.hr-title{font-size:15px;font-weight:800;color:#4B2E83}
+.hr-sub{font-size:13px;color:#777;margin:0 0 12px;line-height:1.5}
+.hr-gate-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hr-gate-row input[type=password]{flex:1;min-width:160px;max-width:280px;border:1.5px solid #D4CEC3;border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit;outline:none}
+.hr-gate-row input[type=password]:focus{border-color:#4B2E83}
+.hr-upload{display:inline-block}
+.hr-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1.5px solid #E2DED5;border-radius:12px;padding:11px 13px;margin-top:8px}
+.hr-file{flex:1;min-width:180px}
+.hr-name{font-size:14px;font-weight:700;color:#1a1a1a;word-break:break-word}
+.hr-meta{font-size:12px;color:#999;margin-top:2px}
+.hr-empty{font-size:13.5px;color:#888;padding:14px 0 4px}

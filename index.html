@@ -143,6 +143,30 @@
   <div class="rcount" id="rcount"></div>
   <div class="card-grid" id="card-grid"></div>
 
+  <!-- PRIVATE HR DOCUMENTS (HR tab only) -->
+  <div class="hr-private" id="hr-private" style="display:none">
+    <div class="hr-head">
+      <div class="hr-title">🔒 Private HR Documents</div>
+      <button class="admin-btn ghost" id="hr-lock" onclick="hrLock()" style="display:none">Lock</button>
+    </div>
+    <div id="hr-gate">
+      <p class="hr-sub">Enter the HR passcode to view, download, or upload documents.</p>
+      <div class="hr-gate-row">
+        <input type="password" id="hr-pass" placeholder="HR passcode" autocomplete="off" onkeydown="if(event.key==='Enter')hrUnlock()">
+        <button class="admin-btn primary" onclick="hrUnlock()">Unlock</button>
+      </div>
+      <div class="admin-msg" id="hr-msg"></div>
+    </div>
+    <div id="hr-docs" style="display:none">
+      <div class="hr-gate-row">
+        <label class="admin-btn primary hr-upload">⬆ Upload document<input type="file" id="hr-file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.png,.jpg,.jpeg" onchange="hrUpload(this)" hidden></label>
+        <span class="hr-sub" style="margin:0">PDF, Word, Excel, PowerPoint, text or image, up to 4 MB</span>
+      </div>
+      <div class="admin-msg" id="hr-status"></div>
+      <div id="hr-list"></div>
+    </div>
+  </div>
+
   <div class="admin-create-row">
     <button class="btn-create-sop" onclick="requestCreate()">＋ Create new SOP <span>🔒</span></button>
   </div>
@@ -355,6 +379,7 @@
 <script src="sops-data.js"></script>
 <script src="app.js"></script>
 <script src="admin.js"></script>
+<script src="hr.js"></script>
 
 <!-- ── ORDER FLOW MODAL ── -->
 <div class="flow-overlay" id="flow-overlay" onclick="if(event.target===this)closeFlow()">
