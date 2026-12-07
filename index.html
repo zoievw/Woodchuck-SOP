@@ -1065,6 +1065,7 @@ function renderReports() {
   renderShipEntry(months, view, period);
 
   const co = qfRate(st.rateIssues, st.shipped);
+  const ext = st.byDept['External Errors'];
   let note = '';
   if (st.shipped === 0 && st.monthsWithCount === 0) note = view === 'all' ? 'Enter orders shipped for any month to see success rates.' : 'Enter orders shipped above to see success rates.';
   else if (st.monthsWithCount < st.monthsTotal && view !== 'month') note = `Rates use the ${st.monthsWithCount} of ${st.monthsTotal} months that have an orders-shipped count.`;
@@ -1074,7 +1075,8 @@ function renderReports() {
     ['Success rate', co ? qfPct(co.success) : '—', 'orders without an issue'],
     ['Issues per 100 shipped', co ? (Math.round(co.per100 * 10) / 10).toFixed(1) : '—', ''],
     ['Dollar impact', qfMoney(st.dollars), prev ? qfDelta(Math.round(st.dollars), Math.round(prev.dollars)).replace(/(▲|▼) (\d+)/, (m, a, n) => a + ' $' + Number(n).toLocaleString()) + ' vs. previous' : ''],
-    ['High severity', st.high, prev ? qfDelta(st.high, prev.high) + ' vs. previous' : '']
+    ['High severity', st.high, prev ? qfDelta(st.high, prev.high) + ' vs. previous' : ''],
+    ['External errors', st.rows.length ? qfPct(ext.issues / st.rows.length * 100) : '—', `${ext.issues} of ${st.rows.length} issues reported`]
   ].map(c => `<div class="qf-card"><div class="qf-card-label">${c[0]}</div><div class="qf-card-value">${c[1]}</div><div class="qf-card-sub">${c[2]}</div></div>`).join('');
 
   const depts = Object.values(st.byDept).sort((a, b) => b.issues - a.issues || QF_DEPTS.indexOf(a.dept) - QF_DEPTS.indexOf(b.dept));
@@ -1094,6 +1096,10 @@ function renderReports() {
   st.rows.forEach(s => { const n = qfNorm(s); if (n.dept === 'Vendor') { const k = n.sub || 'No type'; vend[k] = vend[k] || { n: 0, d: 0 }; vend[k].n++; vend[k].d += Number(s.dollar_impact) || 0; } });
   const vendHtml = Object.keys(vend).length ? `<div class="qf-sec-title">Vendors</div>` + Object.entries(vend).sort((a, b) => b[1].n - a[1].n).map(([k, v]) => `<div class="qf-bar-row"><div class="qf-bar-label">${qfEsc(k)}</div><div class="qf-bar-n" style="flex:1;text-align:left;font-weight:600">${v.n} issue${v.n !== 1 ? 's' : ''} · ${qfMoney(v.d)}</div></div>`).join('') : '';
 
+  const extTypes = {};
+  st.rows.forEach(s => { const n = qfNorm(s); if (n.dept === 'External Errors') { const k = n.sub || 'No type'; extTypes[k] = (extTypes[k] || 0) + 1; } });
+  const extHtml = ext.issues ? `<div class="qf-sec-title">External errors</div>` + Object.entries(extTypes).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<div class="qf-bar-row"><div class="qf-bar-label">${qfEsc(k)}</div><div class="qf-bar-track"><div class="qf-bar-fill" style="width:${Math.round(n / ext.issues * 100)}%"></div></div><div class="qf-bar-n" style="flex:0 0 auto;white-space:nowrap">${n} · ${qfPct(n / ext.issues * 100)}</div></div>`).join('') + `<div class="qf-rep-note" style="margin-top:6px">${qfPct(ext.issues / st.rows.length * 100)} of all issues reported this period were external errors. Percentages above are each type's share of external errors.</div>` : '';
+
   const nowMk = qfNowMonth();
   let endMk = view === 'all' ? nowMk : months[months.length - 1];
   if (endMk > nowMk) endMk = nowMk;
@@ -1111,6 +1117,7 @@ function renderReports() {
     + `<div class="qf-sec-title">Department performance</div><div class="qf-tbl-wrap"><table class="qf-tbl"><thead><tr><th>Department</th><th>Issues</th><th>Per 100 shipped</th><th>Success rate</th><th>$ Impact</th><th>High</th><th>vs. prev</th></tr></thead><tbody>${deptRows}</tbody></table></div>`
     + `<div class="qf-sec-title">Most common issues</div>${typeHtml}`
     + vendHtml
+    + extHtml
     + `<div class="qf-sec-title">Last 6 months</div><div class="qf-trend">${trendHtml}</div><div class="qf-rep-note" style="margin-top:6px">Bars show issues per month. The % under each month is the success rate.</div>`;
 }
 
