@@ -23,8 +23,9 @@ export default async function handler(req, res) {
     const project_name = (b.project_name || '').toString().trim();
     const order_number = (b.order_number || '').toString().trim();
     const quality_issue = (b.quality_issue || '').toString().trim();
-    if (!project_name || !order_number || !quality_issue) {
-      res.status(400).json({ error: 'Project/customer, order #, and issue description are required.' });
+    const reported_by = (b.reported_by || '').toString().trim();
+    if (!project_name || !order_number || !quality_issue || !reported_by) {
+      res.status(400).json({ error: 'Project/customer, order #, issue description, and reported by are required.' });
       return;
     }
 
@@ -40,7 +41,7 @@ export default async function handler(req, res) {
       severity: b.severity ? parseInt(b.severity, 10) : null,
       dollar_impact: (b.dollar_impact !== null && b.dollar_impact !== undefined && b.dollar_impact !== '')
         ? parseFloat(b.dollar_impact) : null,
-      reported_by: (b.reported_by || '').toString().trim() || null,
+      reported_by,
       comments: (b.comments || '').toString().trim() || null,
     };
 
