@@ -615,7 +615,7 @@
           <div class="qf-field"><label>Severity</label><select id="qf-severity"><option value="">Select…</option><option value="1">High</option><option value="2">Medium</option><option value="3">Low</option></select></div>
           <div class="qf-field"><label>Dollar Impact ($)</label><input type="number" id="qf-dollar" placeholder="0.00" min="0" step="0.01"></div>
         </div>
-        <div class="qf-field"><label>Reported By</label><input type="text" id="qf-reporter" placeholder="Your name (optional)"></div>
+        <div class="qf-field"><label>Reported By *</label><input type="text" id="qf-reporter" placeholder="Your name"></div>
         <div class="qf-field"><label>Additional Comments</label><textarea id="qf-comments" placeholder="Any other details, steps to reproduce, or context…"></textarea></div>
         <div class="qf-submit-row">
           <span class="qf-msg" id="qf-msg"></span>
@@ -796,13 +796,13 @@ async function submitQualityReport() {
     sub_category: QF_SUBS[g('qf-category').value] ? (g('qf-subcategory').value || null) : null,
     severity: g('qf-severity').value || null,
     dollar_impact: g('qf-dollar').value || null,
-    reported_by: g('qf-reporter').value.trim() || null,
+    reported_by: g('qf-reporter').value.trim(),
     comments: g('qf-comments').value.trim() || null
   };
   const msg = g('qf-msg');
-  if (!payload.project_name || !payload.order_number || !payload.quality_issue) {
+  if (!payload.project_name || !payload.order_number || !payload.quality_issue || !payload.reported_by) {
     msg.className = 'qf-msg err';
-    msg.textContent = 'Project/customer, order #, and issue are required.';
+    msg.textContent = 'Project/customer, order #, issue, and reported by are required.';
     return;
   }
   if (QF_SUBS[payload.category] && !payload.sub_category) {
